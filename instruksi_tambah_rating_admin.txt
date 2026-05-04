@@ -1,0 +1,41 @@
+Instruksi Manual Menambahkan Link Rating Admin ke Dashboard
+
+File yang perlu dimodifikasi: admin.php
+
+Tujuan: Menambahkan link "Lihat Rating Customer" di dashboard admin
+
+Langkah-langkah:
+
+1. Buka file admin.php
+2. Cari bagian navbar (sekitar baris 335-344)
+3. Tambahkan link baru di dalam div dengan class "d-flex align-items-center gap-2"
+4. Tambahkan kode ini sebelum link logout:
+
+<a href="rating_admin.php" class="btn btn-sm btn-warning btn-pill">🌟 Rating Customer</a>
+
+Contoh hasilnya:
+```html
+<div class="d-flex align-items-center gap-2">
+    <span class="badge bg-primary bg-opacity-25 text-primary-emphasis badge-env d-none d-sm-inline">DASHBOARD</span>
+    <a href="user.php" class="btn btn-sm btn-outline-light btn-pill">Lihat Halaman User</a>
+    <a href="rating_admin.php" class="btn btn-sm btn-warning btn-pill">🌟 Rating Customer</a>
+    <a href="logout.php" class="btn btn-sm btn-light btn-pill text-dark">Logout</a>
+</div>
+```
+
+Fitur Rating yang sudah dibuat:
+✅ Tabel rating di database
+✅ Form rating untuk user (rating.php)
+✅ Proses simpan rating (proses_simpan_rating.php)
+✅ Tampilan rating di riwayat user
+✅ Halaman rating admin (rating_admin.php)
+✅ Notifikasi sukses rating
+
+Cara kerja sistem:
+1. Admin menekan tombol "Selesai" pada booking
+2. Status booking berubah menjadi "Selesai"
+3. User melihat tombol "🌟 Beri Rating" di riwayat booking
+4. User klik tombol dan diarahkan ke halaman rating.php
+5. User mengisi rating 1-5 bintang dan komentar (opsional)
+6. Rating tersimpan di database
+7. Admin bisa melihat semua rating di rating_admin.php
